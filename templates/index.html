@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHIRE — Resume Screening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <div class="wordmark"><span class="dot"></span>SmartHIRE</div>
+
+        <div class="hero">
+            <h1>See how a resume reads against the role.</h1>
+            <p>Upload a resume and paste in the job description. SmartHIRE detects the overlapping skills and scores the match in seconds.</p>
+        </div>
+
+        <div class="card">
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="field">
+                    <label class="field-label" for="resume-file">Resume</label>
+                    <label class="upload-dropzone" for="resume-file">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2FE0B8" stroke-width="1.6">
+                            <path d="M12 16V4m0 0L7 9m5-5l5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="upload-text" id="upload-text">Drop your resume here or click to browse</span>
+                        <span class="upload-hint">PDF</span>
+                    </label>
+                    <input type="file" id="resume-file" name="file" accept=".pdf" required>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="job_description">Job description</label>
+                    <textarea id="job_description" name="job_description" placeholder="Paste the job description here…" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Analyze resume</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('resume-file');
+        const uploadText = document.getElementById('upload-text');
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                uploadText.textContent = fileInput.files[0].name;
+            }
+        });
+    </script>
+</body>
+</html>

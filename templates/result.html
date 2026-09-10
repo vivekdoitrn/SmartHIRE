@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHIRE — Analysis Result</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <div class="wordmark"><span class="dot"></span>SmartHIRE</div>
+
+        <div class="card">
+            <div class="result-header">
+                <div>
+                    <p class="candidate-name">{{ name }}</p>
+                    <p class="candidate-sub">Candidate analysis</p>
+                </div>
+                {% if score >= 80 %}
+                    <span class="status-pill status-strong">Strong match</span>
+                {% elif score >= 50 %}
+                    <span class="status-pill status-partial">Partial match</span>
+                {% else %}
+                    <span class="status-pill status-weak">Needs review</span>
+                {% endif %}
+            </div>
+
+            <div class="score-block">
+                <div class="score-ring" style="--score: {{ score }};">
+                    <div class="score-ring-inner">
+                        <div class="score-number">{{ score }}<span>%</span></div>
+                        <div class="score-label">match score</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-section">
+                <h2>Required skills</h2>
+                {% if required_skills %}
+                <ul class="chip-list">
+                    {% for skill in required_skills %}
+                    <li class="chip chip-required"><span class="dot"></span>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty-note">No recognizable skills were found in this job description.</p>
+                {% endif %}
+            </div>
+
+            <div class="skill-section">
+                <h2>Matched skills</h2>
+                {% if matched_skills %}
+                <ul class="chip-list">
+                    {% for skill in matched_skills %}
+                    <li class="chip chip-matched"><span class="dot"></span>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty-note">No overlap detected with this resume.</p>
+                {% endif %}
+            </div>
+
+            <div class="skill-section">
+                <h2>Missing skills</h2>
+                {% if missing_skills %}
+                <ul class="chip-list">
+                    {% for skill in missing_skills %}
+                    <li class="chip chip-missing"><span class="dot"></span>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty-note">Every required skill was found on this resume.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <a href="/" class="back-link">Analyze another resume</a>
+    </div>
+</body>
+</html>
